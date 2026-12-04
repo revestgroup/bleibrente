@@ -333,7 +333,7 @@
     .sequence-visual {
       --sequence-top: max(calc(var(--header-height) + 2rem), calc((100svh + var(--header-height) - 20rem) / 2));
       position: sticky;
-      top: calc(var(--sequence-top) + var(--sequence-exit, 0px));
+      top: var(--sequence-top);
       align-self: start;
       background: #fff;
     }
@@ -390,10 +390,9 @@
     [data-scene="2"] .pk-stack-a { transform: translate(324px, 286px); }
     [data-scene="2"] .pk-stack-b { transform: translate(530px, 130px) scale(.3); }
     .sequence-visual :is(.pk-only-1, .pk-only-2) { transition: opacity 450ms ease; }
-    .sequence-visual .pk-only-2 { transition-delay: 250ms; }
     .sequence-visual .pk-deed { transition: transform 900ms cubic-bezier(.3, .7, .2, 1), opacity 300ms ease; }
     .sequence-visual .pk-stack { transition: transform 800ms cubic-bezier(.3, .7, .2, 1), opacity 500ms ease; }
-    [data-scene="2"] .pk-stack-b { transition: transform 700ms cubic-bezier(.5, 0, .7, .4), opacity 300ms 450ms ease; }
+    [data-scene="2"] .pk-stack-b { transition: transform 700ms cubic-bezier(.5, 0, .7, .4), opacity 300ms 100ms ease; }
     @media (prefers-reduced-motion: reduce) {
       .sequence-visual :is(.pk-stack, .pk-deed) { transition: opacity 200ms ease; }
       .pk-flow-bill { display: none; }
@@ -955,12 +954,10 @@
     const sequenceVisual = explanation.querySelector('.sequence-visual');
     const sequenceSteps = [...explanation.querySelectorAll('.step')];
     const sequenceLinks = [...sequenceVisual.querySelectorAll('.step-nav a')];
-    const finalStep = sequenceSteps.at(-1);
     const compactSequence = matchMedia('(max-width: 48rem)');
     let mobileSequence = false;
     let sequenceTouch = null;
     let sequenceFrame = 0;
-    let sequenceExit = 0;
 
     function setSequenceStep(index) {
       const previous = Number(sequenceVisual.dataset.scene);
@@ -994,18 +991,12 @@
         return;
       }
 
-      const stepOffset = parseFloat(getComputedStyle(finalStep).scrollMarginTop);
-      const exit = Math.max(-innerHeight, Math.min(0, finalStep.getBoundingClientRect().top - stepOffset));
-      const readingLine = stepOffset + 14;
+      const stepOffset = parseFloat(getComputedStyle(sequenceSteps[0]).scrollMarginTop);
+      const readingLine = Math.max(stepOffset + 14, innerHeight * 0.55);
       let index = 0;
       for (const [stepIndex, step] of sequenceSteps.entries()) {
         if (step.getBoundingClientRect().top > readingLine) break;
         index = stepIndex;
-      }
-
-      if (exit !== sequenceExit) {
-        sequenceVisual.style.setProperty('--sequence-exit', `${exit}px`);
-        sequenceExit = exit;
       }
 
       setSequenceStep(index);
