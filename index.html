@@ -408,11 +408,12 @@
       .explanation-flow { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
       .sequence-visual { --sequence-top: var(--header-height); z-index: 1; padding-block: .25rem .75rem; }
       .sequence-visual .illustration { height: var(--diagram-height); }
-      /* Center the visible artwork within the shared SVG viewBox in each scene. */
+      .sequence-visual .illustration { width: auto; max-width: 100%; margin-inline: 0; }
+
+      /* Align the first visible shape with the text in each scene. */
       .sequence-artwork { transition: transform 350ms ease; }
-      [data-scene="0"] .sequence-artwork { transform: translateX(92px); }
-      [data-scene="1"] .sequence-artwork { transform: translateX(-56px); }
-      [data-scene="2"] .sequence-artwork { transform: translateX(-46px); }
+      [data-scene="0"] .sequence-artwork { transform: translateX(-51px); }
+      :is([data-scene="1"], [data-scene="2"]) .sequence-artwork { transform: translateX(-132px); }
 
       @media (prefers-reduced-motion: reduce) {
         .sequence-artwork { transition: none; }
