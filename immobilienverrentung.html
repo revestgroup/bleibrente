@@ -11,12 +11,13 @@
   <link rel="stylesheet" href="bleibrente-wissen.css">
   <style>
     .comparison.has-head dd b { display: none; }
-    .payment-points { margin: .55rem 0 0; padding: 0; list-style: none; display: grid; gap: .45rem; font-size: .94rem; line-height: 1.45; }
-    .payment-points li { position: relative; padding-left: 1.5rem; }
-    .payment-points li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
-    .payment-points.minus li::before { content: "–"; color: #9a5b3c; }
-    .payment-points.plus li::before { content: "✓"; color: #236247; }
-    .payment-points strong { color: var(--ink); }
+    .comparison-hero .site-shell {
+      display: block;
+      padding-block: clamp(2rem, 4vw, 3.5rem);
+    }
+    .comparison-hero h1 { max-width: 24ch; }
+    .comparison-hero h1 span { display: inline; }
+    .comparison-hero .hero-copy p { max-width: 58ch; }
     .comparison-head { border-color: transparent; background: transparent; }
     .comparison-head > * { padding-block: .2rem .1rem; }
     .comparison-head > :nth-child(2) { background: transparent; }
@@ -62,34 +63,11 @@
     </div>
   </header>
   <main>
-    <section class="knowledge-hero" aria-labelledby="page-title">
+    <section class="knowledge-hero comparison-hero" aria-labelledby="page-title">
       <div class="site-shell">
         <div class="hero-copy">
-          <h1 id="page-title">bleibrente <span>im Vergleich</span></h1>
-          <p>Zu Hause wohnen bleiben und trotzdem vom Wert Ihrer Immobilie leben – das versprechen sowohl die klassische Leibrente als auch bleibrente. Der entscheidende Unterschied: Bei bleibrente zahlt Ihnen nicht der Käufer die Rente, sondern ein staatlich beaufsichtigter Lebensversicherer. Das macht Ihre Rente sicherer und Sie freier in Ihren Entscheidungen.</p>
-        </div>
-        <div class="visual visual-content">
-          <p class="visual-heading">Wer zahlt Ihre Rente?</p>
-          <div class="payment-compare">
-            <div class="payment-line">
-              <p class="payment-label">Klassische Leibrente</p>
-              <div class="payment-path"><span>Käufer</span><span aria-hidden="true">→</span><span>Sie</span></div>
-              <ul class="payment-points minus">
-                <li><strong>Risiko Zahlungsunfähigkeit:</strong> Ihre Rente hängt davon ab, dass der Käufer, oft eine Privatperson, über viele Jahre oder Jahrzehnte zahlen kann. Krankheit, Jobverlust oder Insolvenz können das gefährden.</li>
-                <li><strong>Schwer zu finanzieren:</strong> Eine lebenslange Rentenverpflichtung mit ungewisser Laufzeit finanzieren Banken nur ungern. Das schränkt den Kreis möglicher Käufer ein und kann auf den Preis drücken.</li>
-                <li><strong>Mühsam im Ernstfall:</strong> Zahlt der Käufer nicht mehr, müssen Sie Ihre Ansprüche selbst durchsetzen, etwa über die Reallast im Grundbuch. Das kann dauern.</li>
-              </ul>
-            </div>
-            <div class="payment-line">
-              <p class="payment-label">bleibrente</p>
-              <div class="payment-path"><span>Lebensversicherer</span><span aria-hidden="true">→</span><span>Sie</span></div>
-              <ul class="payment-points plus">
-                <li><strong>Kaufpreis auf einmal:</strong> Der Käufer zahlt den Kaufpreis beim Verkauf, ganz normal über eine Bankfinanzierung. Ihr Geld ist sofort da.</li>
-                <li><strong>Rente vom Profi:</strong> Ihre lebenslange Rente zahlt ein großer Lebensversicherer, staatlich beaufsichtigt und über einen gesetzlichen Sicherungsfonds zusätzlich geschützt.</li>
-                <li><strong>Unabhängig vom Käufer:</strong> Was später mit dem Käufer passiert, hat keinen Einfluss auf Ihre Rente. Ihr Wohnrecht ist zudem im Grundbuch eingetragen.</li>
-              </ul>
-            </div>
-          </div>
+          <h1 id="page-title">bleibrente und <span>klassische Leibrente</span></h1>
+          <p>Bei beiden Modellen verkaufen Sie Ihre Immobilie und können darin wohnen bleiben. Unterschiede gibt es bei der Auszahlung, der Absicherung der Rente und Ihren Möglichkeiten, die Immobilie weiter zu nutzen.</p>
         </div>
       </div>
     </section>
@@ -97,7 +75,6 @@
       <div class="site-shell">
         <div class="section-intro">
           <h2 id="im-vergleich-titel">Die Unterschiede auf einen Blick</h2>
-          <p>Bei beiden Modellen verkaufen Sie Ihr Zuhause und wohnen weiter darin. Wie sicher und wie flexibel Ihr Geld ist, unterscheidet sich jedoch deutlich.</p>
         </div>
         <dl class="comparison has-head">
           <div class="comparison-row comparison-head"><dt><span class="label-hidden">Merkmal</span></dt><dd><img src="bleibrente-logo-offene-tuer.svg" width="202" height="38" alt="bleibrente"></dd><dd><strong>Klassische Leibrente</strong></dd></div>
