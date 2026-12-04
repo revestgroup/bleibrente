@@ -191,3 +191,138 @@ body:has(.calculator-dialog[open]) { overflow: hidden; }
   .calculator-dialog { width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); }
   .calculator-dialog iframe { max-height: calc(100dvh - 4rem); }
 }
+
+/* Kopfnavigation – gleich auf allen Seiten */
+:root { --header-height: 4.5rem; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  transition: box-shadow 220ms ease;
+}
+.site-header.is-scrolled, .site-header:has(.mobile-nav[open]) { box-shadow: 0 .4rem 1.6rem #1726360d; }
+.site-header .site-shell {
+  display: flex;
+  align-items: center;
+  gap: 1rem clamp(1rem, 2.4vw, 2rem);
+  height: var(--header-height);
+  padding-block: .65rem;
+}
+.site-header .brand { margin-right: auto; }
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: .1rem clamp(.85rem, 1.9vw, 1.6rem);
+  font-size: 1rem;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  text-underline-offset: .3em;
+  white-space: nowrap;
+}
+.site-nav a:hover { color: var(--teal); text-decoration: underline; }
+.site-nav a[aria-current] { color: var(--teal); font-weight: 650; text-decoration: underline 2px; }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem 1rem;
+  border-radius: .4rem;
+  background: var(--teal);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: #124750; }
+.mobile-nav { display: none; }
+:is(.site-nav a, .nav-cta):focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+@media (max-width: 64rem) {
+  :root { --header-height: 3.75rem; }
+  body:has(.mobile-nav[open]) { overflow: hidden; }
+  .site-header .site-shell { gap: .5rem; }
+  .site-header .desktop-nav { display: none; }
+  .nav-cta { padding-inline: .8rem; font-size: .9375rem; }
+  .mobile-nav { display: block; }
+  .mobile-nav summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: .4rem;
+    cursor: pointer;
+    color: var(--ink);
+    list-style: none;
+  }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav summary:hover, .mobile-nav[open] summary { background: var(--paper); color: var(--teal); }
+  .mobile-nav summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .mobile-nav summary svg { width: 1.5rem; height: 1.5rem; }
+  .mobile-nav summary .menu-close, .mobile-nav[open] summary .menu-open { display: none; }
+  .mobile-nav[open] summary .menu-close { display: block; }
+  .site-header:has(.mobile-nav[open])::after {
+    content: "";
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    z-index: -1;
+    background: #17263629;
+  }
+  .mobile-nav .site-nav {
+    position: absolute;
+    inset: calc(100% + .5rem) 1.5rem auto auto;
+    z-index: 1;
+    display: grid;
+    align-content: start;
+    width: min(23rem, calc(100% - 2rem));
+    max-height: calc(100dvh - var(--header-height) - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .45rem .9rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: #fff;
+    box-shadow: 0 1.1rem 2.75rem #17263624;
+    transform-origin: top right;
+  }
+  .mobile-nav .site-nav a {
+    justify-content: space-between;
+    gap: .75rem;
+    width: 100%;
+    min-height: 54px;
+    padding: .55rem .4rem;
+    font-size: 1.0625rem;
+    font-weight: 620;
+    text-decoration: none;
+  }
+  .mobile-nav .site-nav a + a { border-top: 1px solid var(--line); }
+  .mobile-nav .site-nav a::after {
+    content: "";
+    flex: 0 0 .42rem;
+    height: .42rem;
+    margin-right: .2rem;
+    border: solid var(--teal);
+    border-width: 1.5px 1.5px 0 0;
+    transform: rotate(45deg);
+  }
+  .mobile-nav .site-nav a:focus-visible { outline-offset: -2px; }
+}
+@media (max-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .mobile-nav[open] .site-nav { animation: menu-in 250ms cubic-bezier(.2, .7, .25, 1) both; }
+  .site-header:has(.mobile-nav[open])::after { animation: backdrop-in 230ms ease both; }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-.45rem) scale(.985); } }
+  @keyframes backdrop-in { from { opacity: 0; } }
+}
+@media (max-width: 40rem) {
+  .mobile-nav .site-nav { right: 1rem; }
+}
+@media (max-width: 23rem) {
+  .site-header .brand img { width: 8.25rem; }
+  .nav-cta { padding-inline: .6rem; }
+}

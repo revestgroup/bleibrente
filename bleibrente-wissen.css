@@ -12,19 +12,6 @@ p, dd, li { color: var(--body); }
 p + p { margin-top: .65rem; }
 section[id] { scroll-margin-top: 1rem; }
 
-.knowledge-header { background: #fff; }
-.knowledge-header .site-shell {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 4.5rem;
-  gap: .5rem 1.25rem;
-}
-
-.knowledge-nav { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; font-size: 1rem; }
-a.knowledge-nav { text-decoration: none; }
-a.knowledge-nav:hover { text-decoration: underline; }
-.knowledge-nav[aria-current] { color: var(--body); }
 
 .knowledge-hero {
   background: var(--teal);
@@ -248,7 +235,6 @@ a.knowledge-nav:hover { text-decoration: underline; }
 }
 
 @media (max-width: 40rem) {
-  .knowledge-header .site-shell { min-height: 3.75rem; }
   .card-grid { grid-template-columns: minmax(0, 1fr); }
   .comparison-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .comparison-row dt { grid-column: 1 / -1; border-bottom: 1px solid var(--line); }
@@ -256,8 +242,6 @@ a.knowledge-nav:hover { text-decoration: underline; }
 }
 
 @media (max-width: 23rem) {
-  .knowledge-header .site-shell { column-gap: .6rem; }
-  .knowledge-nav { gap: .3rem; font-size: .9375rem; }
   .example dl > div { flex-wrap: wrap; }
   .visual-pairs { gap: .55rem; }
 }

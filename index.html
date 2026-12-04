@@ -4,13 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>bleibrente – Zuhause bleiben. Die Rente ergänzen.</title>
+  <title>bleibrente – Zuhause bleiben. Finanziell unabhängig.</title>
   <link rel="icon" type="image/svg+xml" href="bleibrente-tuer-symbol.svg">
   <link rel="stylesheet" href="bleibrente-site.css">
   <style>
     :root {
       color-scheme: light;
-      --header-height: 4.5rem;
       --ink: #172636;
       --body: #405056;
       --teal: #195b65;
@@ -27,143 +26,14 @@
       font: 1.125rem/1.6 system-ui, sans-serif;
     }
 
-    .hero-inner, .explanation, .payout {
+    .hero-inner, .explanation {
       width: min(71rem, calc(100% - 3rem));
       margin-inline: auto;
     }
 
     h1, h2, h3, p { margin: 0; }
 
-    .site-header {
-      position: fixed;
-      z-index: 10;
-      inset: 0 0 auto;
-      background: #fff;
-      transition: box-shadow 220ms ease;
-    }
-
-    .site-header.is-scrolled, .site-header:has(.mobile-nav[open]) {
-      box-shadow: 0 .4rem 1.6rem #1726360d;
-    }
-
-    .site-header .site-shell {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem 2rem;
-      height: var(--header-height);
-      padding-block: .65rem;
-    }
-
-    .site-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: .1rem clamp(.8rem, 2.6vw, 2rem);
-      font-size: 1rem;
-    }
-
-    .site-nav a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      color: var(--body);
-      text-decoration: none;
-      text-underline-offset: .22em;
-    }
-
-    .site-header:not(.is-scrolled) .desktop-nav a {
-      color: var(--ink);
-    }
-
-    .mobile-nav { display: none; }
-
-    .site-nav a:hover { color: var(--teal); text-decoration: underline; }
-    .brand:focus-visible, .site-nav a:focus-visible {
-      outline: 2px solid var(--teal);
-      outline-offset: 3px;
-    }
-
-    @media (max-width: 60rem) {
-      :root { --header-height: 3.75rem; }
-      body:has(.mobile-nav[open]) { overflow: hidden; }
-      .site-header .desktop-nav { display: none; }
-      .mobile-nav { display: block; }
-      .mobile-nav summary {
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        padding: 0;
-        border-radius: .4rem;
-        cursor: pointer;
-        color: var(--ink);
-        list-style: none;
-      }
-      .mobile-nav summary::-webkit-details-marker { display: none; }
-      .mobile-nav summary:hover, .mobile-nav[open] summary { background: var(--paper); color: var(--teal); }
-      .mobile-nav summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-      .mobile-nav summary svg { width: 1.5rem; height: 1.5rem; }
-      .mobile-nav summary .menu-close, .mobile-nav[open] summary .menu-open { display: none; }
-      .mobile-nav[open] summary .menu-close { display: block; }
-      .site-header:has(.mobile-nav[open])::after {
-        content: "";
-        position: fixed;
-        inset: var(--header-height) 0 0;
-        z-index: -1;
-        background: #17263629;
-      }
-      .mobile-nav .site-nav {
-        position: absolute;
-        inset: calc(100% + .5rem) 1.5rem auto auto;
-        z-index: 1;
-        display: grid;
-        align-content: start;
-        width: min(23rem, calc(100% - 2rem));
-        max-height: calc(100dvh - var(--header-height) - 1rem);
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        padding: .45rem .9rem;
-        border: 1px solid var(--line);
-        border-radius: .75rem;
-        background: #fff;
-        box-shadow: 0 1.1rem 2.75rem #17263624;
-        transform-origin: top right;
-      }
-      .mobile-nav .site-nav a {
-        justify-content: space-between;
-        gap: .75rem;
-        width: 100%;
-        min-height: 54px;
-        padding: .55rem .4rem;
-        color: var(--ink);
-        font-size: 1.0625rem;
-        font-weight: 620;
-      }
-      .mobile-nav .site-nav a + a { border-top: 1px solid var(--line); }
-      .mobile-nav .site-nav a::after {
-        content: "";
-        flex: 0 0 .42rem;
-        height: .42rem;
-        margin-right: .2rem;
-        border: solid var(--teal);
-        border-width: 1.5px 1.5px 0 0;
-        transform: rotate(45deg);
-      }
-      .mobile-nav .site-nav a:focus-visible { outline-offset: -2px; }
-      .mobile-nav .site-nav a:hover { color: var(--teal); }
-    }
-
-    @media (max-width: 60rem) and (prefers-reduced-motion: no-preference) {
-      .mobile-nav[open] .site-nav { animation: menu-in 250ms cubic-bezier(.2, .7, .25, 1) both; }
-      .site-header:has(.mobile-nav[open])::after { animation: backdrop-in 230ms ease both; }
-      @keyframes menu-in { from { opacity: 0; transform: translateY(-.45rem) scale(.985); } }
-      @keyframes backdrop-in { from { opacity: 0; } }
-    }
-
-    @media (max-width: 40rem) {
-      .mobile-nav .site-nav { right: 1rem; }
-    }
+    .site-header { position: fixed; inset: 0 0 auto; }
 
     .hero {
       position: relative;
@@ -240,7 +110,9 @@
 
     .hero-link:hover { background: #124750; }
     .hero-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1rem; margin-top: 1.6rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem .75rem; margin-top: 1.6rem; }
+    .hero-link-secondary { background: #fff; color: var(--teal); box-shadow: inset 0 0 0 1.5px var(--teal); }
+    .hero-link-secondary:hover { background: #e7f1ef; }
     .hero-actions .hero-link, .hero-actions .text-link { margin: 0; }
 
     .explanation {
@@ -251,13 +123,22 @@
       scroll-margin-top: calc(var(--header-height) + 1rem);
     }
 
-    .explanation-title, .payout h2 {
+    .explanation-title {
       max-width: 30ch;
       font-size: clamp(2rem, 4.5vw, 3.4rem);
       line-height: 1.12;
       letter-spacing: -.035em;
       text-wrap: balance;
     }
+
+    .explanation-intro {
+      max-width: 52ch;
+      margin-top: .85rem;
+      color: var(--body);
+      font-size: clamp(1.0625rem, 1.65vw, 1.25rem);
+      text-wrap: pretty;
+    }
+    .mobile-sequence .explanation-intro { margin-top: .35rem; font-size: 1rem; line-height: 1.45; }
 
     .step h3 {
       font-size: clamp(1.35rem, 2.6vw, 2rem);
@@ -289,184 +170,94 @@
       outline-offset: 4px;
     }
 
-    .payout {
-      padding: clamp(3rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
-      scroll-margin-top: calc(var(--header-height) + 1rem);
-    }
-    .payout:focus:target { outline: none; }
-    .payout h2 { max-width: 27ch; font-size: clamp(1.9rem, 4vw, 2.8rem); text-wrap: wrap; }
-    .payout-intro { max-width: 55ch; margin: .75rem 0 0; color: var(--body); }
-    .allocation {
+    .hero-points {
       display: grid;
-      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-      gap: 1.75rem clamp(1.75rem, 5vw, 4.25rem);
+      gap: .45rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 1rem;
+      font-weight: 620;
+      line-height: 1.4;
+    }
+    .hero-points li { display: flex; align-items: baseline; gap: .6rem; }
+    .hero-points li::before {
+      content: "";
+      flex: none;
+      width: .8rem;
+      height: .42rem;
+      border: solid var(--teal);
+      border-width: 0 0 2px 2px;
+      transform: translateY(-.2em) rotate(-45deg);
+    }
+
+    .indication { background: var(--paper); scroll-margin-top: var(--header-height); }
+    .indication:focus { outline: none; }
+    .indication-inner {
+      width: min(71rem, calc(100% - 3rem));
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(1.5rem, 5vw, 4.5rem);
       align-items: start;
+      padding-block: clamp(3rem, 7vw, 5.5rem);
     }
-    .allocation {
-      --mixed-upfront: 50%;
-      grid-template-areas: "choices figure" "copy figure";
-      grid-template-rows: auto 1fr;
-      row-gap: 1.2rem;
-      margin-top: clamp(1.6rem, 4vw, 2.75rem);
+    .indication h2, .faq h2 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      text-wrap: balance;
     }
-    .allocation fieldset { grid-area: choices; min-inline-size: 0; padding: 0; margin: 0; border: 0; }
-    .allocation-info { grid-area: copy; }
-    .allocation legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
-    .allocation-choices { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .allocation-choice {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: .45rem .7rem;
-      border-radius: .45rem;
-      background: #f2f4f1;
-      font-size: 1rem;
-      line-height: 1.35;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .allocation-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-    .allocation-choice:hover { background: #e8efea; }
-    .allocation-choice:has(:checked) { color: #fff; background: var(--teal); }
-    .allocation-choice:has(:focus-visible) { outline: 2px solid var(--teal); outline-offset: 3px; }
-
-    .allocation-view { display: grid; }
-    .allocation-copy { grid-area: 1 / 1; visibility: hidden; max-width: 44ch; }
-    .allocation-copy h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.2; letter-spacing: -.02em; }
-    .allocation-copy p { margin-top: .55rem; color: var(--body); }
-
-    .allocation-figure {
-      --upfront: var(--mixed-upfront);
-      grid-area: figure;
-      margin: 0;
-      padding: clamp(1rem, 3vw, 2.05rem);
-      background: var(--paper);
-      border-radius: .8rem;
-    }
-    .allocation:has(#payout-upfront:checked) .allocation-figure { --upfront: 100%; }
-    .allocation:has(#payout-monthly:checked) .allocation-figure { --upfront: 0%; }
-    .allocation-figure figcaption {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: .7rem;
-      font-size: 1rem;
-      font-weight: 650;
-    }
-    .allocation-figure figcaption span { color: var(--body); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .allocation-bar {
-      height: clamp(1.7rem, 4vw, 2.85rem);
-      margin-top: .65rem;
-      border-radius: .3rem;
-      background: var(--teal);
+    .indication-copy p { max-width: 42ch; margin-top: .85rem; color: var(--body); }
+    .indication-copy .indication-note { font-size: 1rem; font-weight: 620; color: var(--teal); }
+    .indication-copy .indication-disclaimer { padding-left: .85rem; border-left: 3px solid var(--line); font-size: .92rem; line-height: 1.5; }
+    .indication-frame {
       overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: #fff;
+      box-shadow: 0 12px 42px #1726360a;
     }
-    .allocation-bar span { display: block; width: var(--upfront); height: 100%; background: #9bbfbc; }
-    .allocation-shares {
+    .indication-frame iframe { display: block; width: 100%; height: 36rem; border: 0; background: #fff; }
+
+    .faq {
+      width: min(71rem, calc(100% - 3rem));
+      margin-inline: auto;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: .55rem 1.15rem;
-      margin: .9rem 0 0;
-    }
-    .allocation-share { display: flex; flex-direction: column; align-items: flex-start; }
-    .allocation-share dt { display: flex; align-items: flex-start; gap: .45rem; color: var(--body); font-size: .975rem; line-height: 1.3; }
-    .allocation-share dt::before { content: ""; width: .65rem; height: .65rem; margin-top: .3em; flex: none; border-radius: .12rem; background: #9bbfbc; }
-    .allocation-share:last-child dt::before { background: var(--teal); }
-    .allocation-share dd {
-      order: -1;
-      margin: 0 0 .25rem;
-      font-size: clamp(1.55rem, 3vw, 2.4rem);
-      line-height: 1.15;
-      font-weight: 650;
-      letter-spacing: -.045em;
-      font-variant-numeric: tabular-nums;
-    }
-    .allocation-adjust { margin-top: 1.05rem; font-size: .975rem; }
-    .allocation-adjust label { display: block; font-weight: 650; }
-    .allocation-adjust input { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--teal); cursor: pointer; }
-    .allocation-adjust input:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-    .allocation-note { color: var(--body); font-size: .95rem; line-height: 1.45; }
-    .allocation-figure > .allocation-note { margin-top: .95rem; }
-    .allocation [data-pay-show] { display: none; }
-
-    .allocation:has(#payout-upfront:checked) .copy-upfront,
-    .allocation:has(#payout-mixed:checked) .copy-mixed,
-    .allocation:has(#payout-monthly:checked) .copy-monthly { visibility: visible; }
-    .allocation:has(#payout-upfront:checked) [data-pay-show="upfront"],
-    .allocation:has(#payout-mixed:checked) [data-pay-show="mixed"],
-    .allocation:has(#payout-monthly:checked) [data-pay-show="monthly"] { display: revert; }
-    .allocation-adjust [hidden] { display: none; }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .allocation-bar span { transition: width .32s ease; }
-    }
-    .payout-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: clamp(1rem, 3vw, 1.75rem); }
-    .payout-links .text-link { margin-top: 0; }
-    @media (max-width: 60rem) {
-      .allocation { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
-      .allocation-choices { gap: .4rem; }
-      .allocation-choice { padding-inline: .45rem; font-size: .975rem; }
-    }
-    @media (max-width: 50rem) {
-      .allocation { grid-template-columns: minmax(0, 1fr); grid-template-areas: "choices" "figure" "copy"; grid-template-rows: auto; }
-    }
-
-    .family-sale {
-      background: #e7f1ef;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(1.5rem, 5vw, 4.5rem);
+      align-items: start;
+      padding: clamp(3rem, 7vw, 5.5rem) 0;
+      border-top: 1px solid var(--line);
       scroll-margin-top: var(--header-height);
     }
-    .family-sale .site-shell {
-      padding-block: clamp(2.5rem, 6vw, 4.75rem);
-    }
-    .family-intro {
+    .faq:focus { outline: none; }
+    .faq-intro p { max-width: 40ch; margin-top: .85rem; color: var(--body); }
+    .faq-intro nav { display: grid; justify-items: start; margin-top: 1rem; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary {
       display: grid;
-      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-      gap: .8rem clamp(1.5rem, 6vw, 5.75rem);
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr) 1.5rem;
+      align-items: center;
+      gap: .65rem;
+      min-height: 48px;
+      padding: .85rem .2rem;
+      font-weight: 650;
+      line-height: 1.42;
+      list-style: none;
+      cursor: pointer;
     }
-    .family-sale h2 {
-      max-width: 21ch;
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      letter-spacing: -.035em;
-      line-height: 1.12;
-    }
-    .family-intro p { max-width: 50ch; color: var(--body); }
-    .family-questions { margin: 1.65rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
-    .family-questions > div { padding: clamp(1rem, 2.6vw, 1.6rem); background: #fff; border: 1px solid var(--line); border-radius: .65rem; }
-    .family-questions dt { font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
-    .family-questions dd { margin: .5rem 0 0; color: var(--body); font-size: 1.035rem; }
-    .family-questions svg { display: block; width: 2.45rem; height: 2.45rem; margin-bottom: .75rem; padding: .45rem; background: var(--paper); border-radius: .4rem; color: var(--teal); }
-    .family-questions:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-    .family-controls { display: flex; align-items: center; justify-content: space-between; gap: .65rem; margin-top: .65rem; }
-    .family-controls[hidden] { display: none; }
-    .family-controls p { color: var(--body); font-size: .95rem; }
-    .family-controls div { display: flex; gap: .45rem; }
-    .family-controls button { width: 44px; height: 44px; border: 1px solid #a9c7c4; border-radius: 50%; background: #fff; color: var(--teal); font: 650 1.25rem/1 system-ui, sans-serif; cursor: pointer; }
-    .family-controls button[aria-disabled="true"] { opacity: .55; cursor: default; }
-    .family-controls button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-    .family-controls button:not([aria-disabled="true"]):hover { background: var(--teal); color: #fff; }
-    @media (max-width: 48rem) {
-      .family-intro { grid-template-columns: minmax(0, 1fr); }
-      .family-questions {
-        grid-template-columns: none;
-        grid-auto-flow: column;
-        grid-auto-columns: clamp(55%, 82%, 22rem);
-        gap: .7rem;
-        margin-top: 1.15rem;
-        padding-bottom: .4rem;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: thin;
-        scrollbar-color: #a9c7c4 transparent;
-      }
-      .family-questions > div { scroll-snap-align: start; }
-    }
-    @media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
-      .family-questions { scroll-behavior: smooth; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; color: var(--teal); font-size: 1.5rem; font-weight: 450; text-align: center; }
+    .faq-list details[open] summary::after { content: "\2212"; }
+    .faq-list summary:hover, .faq-list details[open] summary { color: var(--teal); }
+    .faq-list summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .faq-list details p { max-width: 62ch; padding: 0 1.8rem 1rem .2rem; color: var(--body); }
+    .faq-list details p + p { margin-top: -.4rem; }
+
+    @media (max-width: 52rem) {
+      .indication-inner, .faq { grid-template-columns: minmax(0, 1fr); }
     }
 
     .regional {
@@ -540,7 +331,7 @@
     }
 
     .sequence-visual {
-      --sequence-top: calc(var(--header-height) + 2rem);
+      --sequence-top: max(calc(var(--header-height) + 2rem), calc((100svh + var(--header-height) - 20rem) / 2));
       position: sticky;
       top: calc(var(--sequence-top) + var(--sequence-exit, 0px));
       align-self: start;
@@ -550,9 +341,9 @@
     .illustration {
       display: block;
       width: 100%;
-      max-width: 37rem;
+      max-width: 40rem;
       height: auto;
-      max-height: 17rem;
+      max-height: 19rem;
       margin-inline: auto;
     }
 
@@ -578,43 +369,35 @@
     .step-nav a:hover { background: #e0efed; }
     .step-nav a[aria-current="step"] { color: #fff; background: var(--teal); }
     .step-nav a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    .sequence-visual .step-nav { display: none; }
 
-    .house { transform-origin: 253px 186px; }
-    .resident { transform-origin: 100px 198px; }
-    .facade { fill: #f4f7f5; }
-    .roof { fill: #e2ece8; }
-    .window { fill: #fff; }
-    .door { fill: #e2ece8; }
-    .ground { opacity: .7; }
-    .buyer, .living-right, .income-visual, .home-label, .sale-outline { opacity: 0; }
-    .ownership-badge { transform: translateX(0); }
-
-    [data-scene="0"] .home-label { opacity: 1; }
-    [data-scene="1"] .buyer,
-    [data-scene="2"] .buyer,
-    [data-scene="1"] .sale-outline,
-    [data-scene="2"] .living-right,
-    [data-scene="3"] .income-visual { opacity: 1; }
-    [data-scene="1"] .facade { fill: #d8ebe8; }
-    [data-scene="1"] .roof { fill: #bad8d3; }
-    [data-scene="1"] .ownership-badge,
-    [data-scene="2"] .ownership-badge { transform: translateX(305px); }
-    [data-scene="2"] .door,
-    [data-scene="2"] .window { fill: #f7e8bf; }
-    [data-scene="3"] .ownership-badge { opacity: 0; transform: translateX(305px); }
-    [data-scene="3"] .house { transform: translate(-119px, -12px) scale(.63); }
-    [data-scene="3"] .resident { transform: translate(122px, 10px) scale(1.65); }
-    [data-scene="3"] :is(.ground, .you-label) { opacity: 0; }
-
-    .sequence-visual :is(.house, .resident, .ownership-badge) {
-      transition: transform 520ms cubic-bezier(.25, .7, .25, 1), opacity 320ms ease;
+    .pk-label { fill: #172636; font-size: 20px; font-weight: 700; }
+    .pk-money-label { fill: #236247; font-size: 17px; font-weight: 700; }
+    .pk-only-1, .pk-only-2, .pk-stack, .pk-deed { opacity: 0; }
+    [data-scene="1"] .pk-only-1, [data-scene="2"] .pk-only-2,
+    [data-scene="1"] .pk-stack, [data-scene="2"] .pk-stack-a, [data-scene="1"] .pk-deed { opacity: 1; }
+    .pk-deed { transform: translate(192px, 144px) scale(.7); }
+    [data-scene="1"] .pk-home, [data-scene="2"] .pk-home { transform: translate(82px, 14px); }
+    [data-scene="1"] .pk-wohnrecht, [data-scene="2"] .pk-wohnrecht { opacity: 0; }
+    .sequence-visual .pk-home { transition: transform 800ms cubic-bezier(.3, .7, .2, 1); }
+    .sequence-visual .pk-wohnrecht { transition: opacity 350ms ease; }
+    [data-scene="1"] .pk-deed { transform: translate(578px, 84px); }
+    [data-scene="2"] .pk-deed { transform: translate(578px, 84px); }
+    .pk-stack-a { transform: translate(490px, 232px); }
+    .pk-stack-b { transform: translate(572px, 232px); }
+    [data-scene="1"] .pk-stack-a { transform: translate(490px, 262px); }
+    [data-scene="1"] .pk-stack-b { transform: translate(572px, 262px); }
+    [data-scene="2"] .pk-stack-a { transform: translate(324px, 286px); }
+    [data-scene="2"] .pk-stack-b { transform: translate(530px, 130px) scale(.3); }
+    .sequence-visual :is(.pk-only-1, .pk-only-2) { transition: opacity 450ms ease; }
+    .sequence-visual .pk-only-2 { transition-delay: 250ms; }
+    .sequence-visual .pk-deed { transition: transform 900ms cubic-bezier(.3, .7, .2, 1), opacity 300ms ease; }
+    .sequence-visual .pk-stack { transition: transform 800ms cubic-bezier(.3, .7, .2, 1), opacity 500ms ease; }
+    [data-scene="2"] .pk-stack-b { transition: transform 700ms cubic-bezier(.5, 0, .7, .4), opacity 300ms 450ms ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .sequence-visual :is(.pk-stack, .pk-deed) { transition: opacity 200ms ease; }
+      .pk-flow-bill { display: none; }
     }
-
-    .sequence-visual :is(.buyer, .living-right, .income-visual, .home-label, .sale-outline, .ground, .you-label) {
-      transition: opacity 320ms ease;
-    }
-
-    .sequence-visual :is(.facade, .roof, .door, .window) { transition: fill 380ms ease; }
 
     @media (max-width: 52rem) {
       .explanation {
@@ -626,7 +409,6 @@
       .explanation-flow { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
       .sequence-visual { --sequence-top: var(--header-height); z-index: 1; padding-block: .25rem .75rem; }
       .sequence-visual .illustration { height: var(--diagram-height); }
-      .sequence-visual .ownership-badge text { font-size: 20px; }
       .step p { font-size: 1rem; }
       .step .text-link { font-size: 1rem; }
     }
@@ -658,7 +440,7 @@
     .mobile-sequence .sequence-stage.is-pinned:has(.sequence-visual:not([data-scene="0"])) {
       touch-action: pan-x pinch-zoom;
     }
-    .mobile-sequence .sequence-track { height: calc(var(--sequence-stride) * 3); }
+    .mobile-sequence .sequence-track { height: calc(var(--sequence-stride) * 2); }
     .mobile-sequence .explanation-title { font-size: clamp(1.45rem, 5.4vw, 2.05rem); }
     .mobile-sequence .explanation-flow { gap: .65rem; margin-top: 0; }
     .mobile-sequence .sequence-visual { display: contents; }
@@ -719,17 +501,6 @@
         margin-top: var(--mobile-section-space);
         margin-bottom: var(--mobile-section-transition);
       }
-      .payout {
-        padding-block: var(--mobile-section-space);
-        border-top: 1px solid var(--line);
-      }
-      .payout .allocation { margin-top: 1.85rem; row-gap: 1.4rem; }
-      .payout-links { margin-top: 1.45rem; }
-
-      .family-sale .site-shell { padding-block: var(--mobile-section-space); }
-      .family-questions { margin-top: 1.65rem; }
-      .family-controls { margin-top: .9rem; }
-
       .regional {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "intro" "map" "points";
@@ -751,7 +522,7 @@
     }
 
     @media (max-width: 40rem) {
-      .hero-inner, .explanation, .payout, .regional, .process { width: calc(100% - 2rem); }
+      .hero-inner, .explanation, .indication-inner, .regional, .process, .faq { width: calc(100% - 2rem); }
       .hero-media { width: calc(100% + 2rem); margin-inline: -1rem; }
     }
 
@@ -769,24 +540,28 @@
     <div class="site-shell">
       <a class="brand" href="./" aria-label="bleibrente, Startseite"><img src="bleibrente-logo-offene-tuer.svg" width="202" height="38" alt="bleibrente"></a>
       <nav class="site-nav desktop-nav" aria-label="Hauptnavigation">
-        <a href="#so-funktionierts">So funktioniert’s</a>
-        <a href="#auszahlung">Auszahlung</a>
-        <a href="#warum-bleibrente">Warum bleibrente?</a>
-        <a href="#ablauf">Der Ablauf</a>
-        <a href="immobilienrechner.html" data-open-rechner>Rechner</a>
+        <a href="#so-funktionierts">Prinzip</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="niessbrauch.html">Wohnrecht</a>
+        <a href="sofortrente.html">Sofortrente</a>
+        <a href="immobilienverrentung.html">Vergleich</a>
+        <a href="#faq">FAQ</a>
       </nav>
+      <a class="nav-cta" href="#indikation">Zum Rechner</a>
       <details class="mobile-nav">
-        <summary aria-label="Hauptmenü">
+        <summary aria-label="Menü öffnen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path class="menu-open" d="M4 6h16M4 12h16M4 18h16"/>
             <path class="menu-close" d="m6 6 12 12M18 6 6 18"/>
           </svg>
         </summary>
         <nav class="site-nav" aria-label="Hauptnavigation">
-          <a href="#so-funktionierts">So funktioniert’s</a>
-          <a href="#auszahlung">Auszahlung</a>
-          <a href="#warum-bleibrente">Warum bleibrente?</a>
-          <a href="#ablauf">Der Ablauf</a>
+          <a href="#so-funktionierts">Prinzip</a>
+          <a href="#ablauf">Ablauf</a>
+          <a href="niessbrauch.html">Wohnrecht</a>
+          <a href="sofortrente.html">Sofortrente</a>
+          <a href="immobilienverrentung.html">Vergleich</a>
+          <a href="#faq">FAQ</a>
         </nav>
       </details>
     </div>
@@ -795,12 +570,17 @@
     <header class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-          <h1>Zuhause bleiben. <span>Die Rente ergänzen.</span></h1>
-          <p>Mit bleibrente verkaufen Sie Ihr Haus oder Ihre Wohnung mit lebenslangem Nießbrauch. Aus dem Verkaufserlös können Sie eine monatliche Sofortrente finanzieren.</p>
+          <h1>Zuhause bleiben. <span>Finanziell unabhängig.</span></h1>
+          <p>Mit bleibrente machen Sie Ihr Wohneigentum zu Ihrem Wohlstand im Alter – ohne Ihr Zuhause verlassen zu müssen.</p>
           <div class="hero-actions">
-            <a class="hero-link" href="immobilienrechner.html" data-open-rechner><span class="link-label">Immobilienrechner <span class="link-ending">starten<span aria-hidden="true">→</span></span></span></a>
-            <a class="text-link" href="#warum-bleibrente"><span class="link-label">Warum <span class="link-ending">bleibrente?<span aria-hidden="true">↓</span></span></span></a>
+            <a class="hero-link hero-link-secondary" href="#so-funktionierts"><span class="link-label">Das <span class="link-ending">Prinzip</span></span></a>
+            <a class="hero-link" href="#indikation"><span class="link-label">Zur <span class="link-ending">Erstkalkulation</span></span></a>
           </div>
+          <ul class="hero-points">
+            <li>Lebenslanges Wohnrecht, im Grundbuch gesichert</li>
+            <li>Verkauf gegen Einmalzahlung, Sofortrente oder beides</li>
+            <li>Persönlich begleitet von regionalen Experten aus Baden-Württemberg und Bayern</li>
+          </ul>
         </div>
         <div class="hero-media">
           <img src="bleibrente-hero-schluessel-hausmodell.webp" alt="Eine Hand hält einen Schlüssel, die andere ein kleines Hausmodell." width="1536" height="864" fetchpriority="high">
@@ -810,86 +590,131 @@
 
     <section class="explanation" id="so-funktionierts" aria-labelledby="explanation-title">
       <div class="sequence-stage">
-        <h2 class="explanation-title" id="explanation-title">Wie kann ich verkaufen und trotzdem hier wohnen bleiben?</h2>
+        <h2 class="explanation-title" id="explanation-title">Wie funktioniert bleibrente?</h2>
+        <p class="explanation-intro">In Ihrem Haus steckt Ihr Lebenswerk. Davon sollen Sie auch im Alter profitieren – ohne auf die eigenen vier Wände verzichten zu müssen.</p>
         <div class="explanation-flow">
           <div class="sequence-visual" data-scene="0">
-              <svg class="illustration" viewBox="0 0 520 276" aria-hidden="true" focusable="false" font-family="system-ui, sans-serif">
-                <path class="ground" d="M63 200H458" fill="none" stroke="#d9e3e2" stroke-width="1.5" stroke-linecap="round"/>
-                <g class="house" stroke="#195b65" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-                  <path class="sale-outline" d="M139 119 253 30l114 89h-15v87H154v-87Z" fill="none" stroke="#70a8a0" stroke-width="2"/>
-                  <path class="facade" d="M161 119 253 48l92 71v81H161Z"/>
-                  <path class="roof" d="m148 121 105-81 105 81h-16l-89-68-89 68Z"/>
-                  <path class="window" d="M185 132h46v35h-46Z"/>
-                  <path d="M208 132v35m-23-17h46" fill="none"/>
-                  <path class="door" d="M267 200v-70h42v70Z"/>
-                  <path d="M297 164h4" fill="none"/>
-                  <path d="M158 200h191" fill="none"/>
+              <svg class="illustration" viewBox="0 0 640 350" aria-hidden="true" focusable="false" font-family="system-ui, sans-serif" text-anchor="middle">
+                <defs>
+                  <clipPath id="pk-clip-62"><circle r="62"/></clipPath>
+                  <marker id="pk-pfeil-geld" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0 0 10 5 0 10z" fill="#8fbf9c"/>
+                  </marker>
+                  <g id="pk-stapel">
+                    <rect x="-30" y="-6" width="68" height="36" rx="5" fill="#cfe6d5" stroke="#236247" stroke-width="2.5"/>
+                    <rect x="-34" y="-12" width="68" height="36" rx="5" fill="#dcefe0" stroke="#236247" stroke-width="2.5"/>
+                    <rect x="-38" y="-18" width="68" height="36" rx="5" fill="#ecf7ee" stroke="#236247" stroke-width="2.5"/>
+                    <circle cx="-4" cy="0" r="10" fill="none" stroke="#236247" stroke-width="2"/>
+                    <text x="-4" y="5.5" font-size="14" font-weight="700" fill="#236247">€</text>
+                  </g>
+                  <g id="pk-schein">
+                    <rect x="-15" y="-9" width="30" height="18" rx="3" fill="#ecf7ee" stroke="#236247" stroke-width="2"/>
+                    <circle cx="0" cy="0" r="4.5" fill="none" stroke="#236247" stroke-width="1.6"/>
+                  </g>
+                </defs>
+
+                <!-- Ihr Zuhause (links) -->
+                <g class="pk-home">
+                <text class="pk-label" x="110" y="46">Ihr Zuhause</text>
+                <g transform="translate(110 130) scale(.93)">
+                  <circle r="62" fill="#f4ecdc"/>
+                  <rect x="18" y="-36" width="11" height="22" rx="2" fill="#195b65"/>
+                  <rect x="-36" y="-8" width="72" height="60" rx="3" fill="#fff" stroke="#195b65" stroke-width="2.5"/>
+                  <path d="M-46-2 0-40l46 38" fill="none" stroke="#195b65" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="-28" y="6" width="15" height="15" rx="2" fill="#cfe3de"/>
+                  <rect x="13" y="6" width="15" height="15" rx="2" fill="#cfe3de"/>
+                  <path d="M-9 52V33a9 9 0 0 1 18 0v19z" fill="#e0b76c"/>
+                </g>
                 </g>
 
-                <g class="resident">
-                  <circle cx="100" cy="145" r="9" fill="#195b65"/>
-                  <path d="M85 178v-8a15 15 0 0 1 30 0v8m-23-4v24m16-24v24m-16-14h16"
-                        fill="none" stroke="#195b65" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Sie (Mitte, Hauptfigur) -->
+                <text class="pk-label" x="320" y="38" font-size="24" fill="#195b65">Sie</text>
+                <circle cx="320" cy="130" r="84" fill="none" stroke="#bddbd4" stroke-width="3"/>
+                <g transform="translate(320 130) scale(1.19)">
+                  <circle r="62" fill="#e3efeb"/>
+                  <g clip-path="url(#pk-clip-62)">
+                    <circle cx="-17" cy="-14" r="17" fill="#3d8791"/>
+                    <path d="M-56 70C-56 36-39 18-17 18S22 36 22 70z" fill="#3d8791"/>
+                    <circle cx="30" cy="-20" r="7.5" fill="#195b65"/>
+                    <circle cx="19" cy="-7" r="16" fill="#195b65"/>
+                    <path d="M-15 70C-15 41 1 25 19 25S53 41 53 70z" fill="#195b65"/>
+                  </g>
                 </g>
 
-                <g class="buyer">
-                  <circle cx="405" cy="145" r="9" fill="#455760"/>
-                  <path d="M390 178v-8a15 15 0 0 1 30 0v8m-23-4v24m16-24v24m-16-14h16"
-                        fill="none" stroke="#455760" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Wohnrecht verbindet Zuhause und Sie -->
+                <g class="pk-wohnrecht">
+                <path d="M110 190C110 226 140 246 170 248M210 248C252 246 292 232 302 212" fill="none" stroke="#bddbd4" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="190" cy="248" r="19" fill="#195b65"/>
+                <circle cx="184" cy="248" r="5.5" fill="none" stroke="#fff" stroke-width="2.4"/>
+                <path d="M189.5 248h10m-3 0v5m3-5v4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                <text x="190" y="292" font-size="18" font-weight="700" fill="#195b65">Lebenslanges Wohnrecht</text>
+                <text x="190" y="312" font-size="14.5" fill="#5b6b70">mietfrei · im Grundbuch gesichert</text>
                 </g>
 
-                <g class="ownership-badge role-labels">
-                  <rect x="35" y="211" width="130" height="34" rx="17" fill="#195b65"/>
-                  <text x="100" y="234" text-anchor="middle" font-size="18" font-weight="650" fill="#fff">Eigentümer</text>
+                <!-- Schritt 2: Käufer (rechts) -->
+                <g class="pk-only-1">
+                  <text class="pk-label" x="530" y="46">Käufer</text>
+                  <g transform="translate(530 130) scale(.93)">
+                    <circle r="62" fill="#eceff1"/>
+                    <g clip-path="url(#pk-clip-62)"><circle cx="0" cy="-16" r="21" fill="#5d6d75"/><path d="M-46 70C-46 35-26 16 0 16S46 35 46 70z" fill="#5d6d75"/><path d="M-11 17 0 34l11-17z" fill="#fff"/><path d="m0 31-4 5 2 20 2 4 2-4 2-20z" fill="#24343c"/></g>
+                  </g>
+                  <text x="530" y="214" font-size="15" font-weight="650" fill="#5d6d75">wird Eigentümer</text>
+                  <text class="pk-money-label" x="530" y="318">Kaufpreis</text>
+                </g>
+                <g class="pk-deed">
+                  <circle r="21" fill="#fff" stroke="#195b65" stroke-width="2.5"/>
+                  <path d="M-10 2 0-8l10 10M-7 0v9h14V0" fill="none" stroke="#195b65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </g>
 
-                <text class="home-label role-labels" x="253" y="234" text-anchor="middle" font-size="21" fill="#405056">Ihr Zuhause</text>
-                <text x="100" y="128" text-anchor="middle" font-size="21" font-weight="650" fill="#195b65" class="you-label role-labels">Sie</text>
-
-                <g class="living-right">
-                  <circle cx="290" cy="151" r="5" fill="none" stroke="#735821" stroke-width="2"/>
-                  <path d="M287 155l-7 8m3-3 3 2" fill="none" stroke="#735821" stroke-width="2" stroke-linecap="round"/>
-                  <text class="role-labels" x="100" y="227" text-anchor="middle" font-size="19" font-weight="650" fill="#195b65">
-                    <tspan x="100">Sie bleiben hier</tspan>
-                    <tspan x="100" dy="23">auf Lebenszeit</tspan>
-                  </text>
+                <!-- Schritt 3: Versicherung (rechts) und Rente an Sie -->
+                <g class="pk-only-2">
+                  <text class="pk-label" x="530" y="46">Versicherung</text>
+                  <g transform="translate(530 130) scale(.93)">
+                    <circle r="62" fill="#e6ecf0"/>
+                    <g fill="#2b4a5c">
+                      <path d="M-44-12 0-42l44 30z"/>
+                      <rect x="-41" y="-9" width="82" height="8" rx="2"/>
+                      <rect x="-34" y="3" width="10" height="36" rx="2"/>
+                      <rect x="-15" y="3" width="10" height="36" rx="2"/>
+                      <rect x="5" y="3" width="10" height="36" rx="2"/>
+                      <rect x="24" y="3" width="10" height="36" rx="2"/>
+                      <rect x="-46" y="42" width="92" height="9" rx="2"/>
+                    </g>
+                  </g>
+                  <path id="pk-rentenweg" d="M468 130H410" fill="none" stroke="#8fbf9c" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8" marker-end="url(#pk-pfeil-geld)"/>
+                  <g class="pk-flow-bill"><use href="#pk-schein"/><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.0s"><mpath href="#pk-rentenweg"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="2.4s" repeatCount="indefinite" begin="-0.0s"/></g>
+                  <g class="pk-flow-bill"><use href="#pk-schein"/><animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.2s"><mpath href="#pk-rentenweg"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="2.4s" repeatCount="indefinite" begin="-1.2s"/></g>
+                  <text class="pk-money-label" x="530" y="216">lebenslange</text>
+                  <text class="pk-money-label" x="530" y="236">Sofortrente an Sie</text>
+                  <text class="pk-money-label" x="320" y="340">Einmalzahlung an Sie</text>
                 </g>
 
-                <g class="income-visual role-labels">
-                  <text x="287" y="131" font-size="18" font-weight="600" fill="#405056">Sofortrente · Beispiel</text>
-                  <text x="285" y="171" font-size="39" font-weight="700" fill="#236247">+ 1.000 €</text>
-                  <text x="288" y="199" font-size="22" fill="#236247">im Monat</text>
-                  <text x="47" y="243" font-size="20" font-weight="650" fill="#195b65">Sie wohnen hier weiter. Ein Leben lang.</text>
-                </g>
+                <!-- Geld -->
+                <g class="pk-stack pk-stack-a"><use href="#pk-stapel"/></g>
+                <g class="pk-stack pk-stack-b"><use href="#pk-stapel"/></g>
               </svg>
-            <nav class="step-nav" aria-label="Die vier Schritte">
-              <a href="#erklaerschritt-1" aria-label="Schritt 1: Vermögen im eigenen Zuhause" aria-current="step">1</a>
-              <a href="#erklaerschritt-2" aria-label="Schritt 2: Der Verkauf Ihrer Immobilie">2</a>
-              <a href="#erklaerschritt-3" aria-label="Schritt 3: Lebenslang zu Hause bleiben">3</a>
-              <a href="#erklaerschritt-4" aria-label="Schritt 4: Mehr Spielraum durch eine Sofortrente">4</a>
+            <nav class="step-nav" aria-label="Die drei Schritte">
+              <a href="#erklaerschritt-1" aria-label="Schritt 1: Lebenslanges, unentgeltliches Wohnrecht" aria-current="step">1</a>
+              <a href="#erklaerschritt-2" aria-label="Schritt 2: Verkauf mit Wohnrecht">2</a>
+              <a href="#erklaerschritt-3" aria-label="Schritt 3: Einmalzahlung und lebenslange Rente vom Versicherer">3</a>
             </nav>
           </div>
           <div class="steps">
             <article class="step is-current" id="erklaerschritt-1">
-              <h3>Vermögen im eigenen Zuhause</h3>
-              <p>In Ihrem Haus oder Ihrer Wohnung steckt Vermögen. Gleichzeitig kann das Geld im Alltag knapp sein. Mit bleibrente können Sie einen Teil dieses Vermögens nutzen und in Ihrem Zuhause bleiben.</p>
+              <h3>Lebenslanges, unentgeltliches Wohnrecht</h3>
+              <p>Sie bleiben in Ihrem Zuhause. Ihr lebenslanges Wohnrecht wird als Nießbrauch im Grundbuch eingetragen und ist damit dinglich gesichert. Miete zahlen Sie dafür keine.</p>
+              <a class="text-link" href="niessbrauch.html"><span class="link-label">Wohnrecht einfach <span class="link-ending">erklärt<span aria-hidden="true">→</span></span></span></a>
             </article>
 
             <article class="step" id="erklaerschritt-2">
-              <h3>Der Verkauf Ihrer Immobilie</h3>
-              <p>Der Käufer wird Eigentümer der Immobilie und zahlt Ihnen den Kaufpreis. Bei der Berechnung wird der Wert des lebenslangen Nießbrauchs abgezogen.</p>
+              <h3>Verkauf mit Wohnrecht</h3>
+              <p>Nachdem Ihr Wohnrecht im Grundbuch eingetragen ist, wird die Immobilie verkauft. Der Käufer wird Eigentümer und zahlt Ihnen den Kaufpreis – Ihr Wohnrecht bleibt dabei bestehen. Der Wert des Wohnrechts wird bei der Berechnung des Kaufpreises abgezogen.</p>
             </article>
 
             <article class="step" id="erklaerschritt-3">
-              <h3>Lebenslang zu Hause bleiben</h3>
-              <p>Der lebenslange Nießbrauch wird im Grundbuch eingetragen. Damit können Sie auch nach dem Verkauf in Ihrem Zuhause wohnen bleiben.</p>
-              <a class="text-link" href="niessbrauch.html"><span class="link-label">Nießbrauch einfach <span class="link-ending">erklärt<span aria-hidden="true">→</span></span></span></a>
-            </article>
-
-            <article class="step" id="erklaerschritt-4">
-              <h3>Mehr Spielraum durch eine Sofortrente</h3>
-              <p>Auf Wunsch fließt ein Teil oder der gesamte Verkaufserlös in eine Sofortrente. Der Lebensversicherer zahlt Ihnen dann ein Leben lang jeden Monat eine zusätzliche Rente.</p>
-              <p class="example"><strong>Fiktives Beispiel: + 1.000 € im Monat.</strong> Die tatsächliche Höhe hängt vom eingesetzten Betrag und vom Versicherungsangebot ab.</p>
+              <h3>Einmalzahlung und lebenslange Rente vom Versicherer</h3>
+              <p>Den Erlös aus dem Verkauf können Sie nach Ihren individuellen Wünschen aufteilen: als Einmalzahlung, als lebenslange Sofortrente oder beides. Für die Sofortrente zahlt Ihnen ein Lebensversicherer ein Leben lang jeden Monat eine zusätzliche Rente.</p>
+              <a class="text-link" href="sofortrente.html"><span class="link-label">Sofortrente einfach <span class="link-ending">erklärt<span aria-hidden="true">→</span></span></span></a>
             </article>
           </div>
         </div>
@@ -897,147 +722,88 @@
       <div class="sequence-track" aria-hidden="true"></div>
     </section>
 
-    <section class="payout" id="auszahlung" aria-labelledby="payout-title" tabindex="-1">
-      <h2 id="payout-title">Einmal auszahlen oder jeden Monat?</h2>
-      <p class="payout-intro">Der Erlös kann sofort zur Verfügung stehen, eine monatliche Sofortrente finanzieren oder beides ermöglichen.</p>
-
-      <div class="allocation">
-        <fieldset>
-          <legend>Auszahlungswege vergleichen</legend>
-          <div class="allocation-choices">
-            <label class="allocation-choice">
-              <input type="radio" name="payout-choice" id="payout-upfront" aria-describedby="copy-upfront">
-              Einmalzahlung
-            </label>
-            <label class="allocation-choice">
-              <input type="radio" name="payout-choice" id="payout-mixed" aria-describedby="copy-mixed" checked>
-              Kombinieren
-            </label>
-            <label class="allocation-choice">
-              <input type="radio" name="payout-choice" id="payout-monthly" aria-describedby="copy-monthly">
-              Sofortrente
-            </label>
-          </div>
-        </fieldset>
-
-        <figure class="allocation-figure">
-          <figcaption>Ihr Verkaufserlös <span>100&nbsp;%</span></figcaption>
-          <div class="allocation-bar" aria-hidden="true"><span></span></div>
-          <dl class="allocation-shares">
-            <div class="allocation-share">
-              <dt>Als Einmalzahlung</dt>
-              <dd>
-                <span data-pay-show="upfront">100&nbsp;%</span>
-                <span data-pay-show="mixed" id="payout-upfront-share">50&nbsp;%</span>
-                <span data-pay-show="monthly">0&nbsp;%</span>
-              </dd>
-            </div>
-            <div class="allocation-share">
-              <dt>Für die Sofortrente</dt>
-              <dd>
-                <span data-pay-show="upfront">0&nbsp;%</span>
-                <span data-pay-show="mixed" id="payout-monthly-share">50&nbsp;%</span>
-                <span data-pay-show="monthly">100&nbsp;%</span>
-              </dd>
-            </div>
-          </dl>
-          <div class="allocation-adjust" data-pay-show="mixed">
-            <div id="payout-adjuster" hidden>
-              <label for="payout-monthly-percent">Anteil für die Sofortrente einstellen</label>
-              <input type="range" id="payout-monthly-percent" min="5" max="95" value="50" step="5" aria-describedby="payout-example-note">
-            </div>
-            <p class="allocation-note" id="payout-example-note">Beispiel für die Aufteilung des Verkaufserlöses.</p>
-          </div>
-          <p class="allocation-note" data-pay-show="monthly">Der gesamte Erlös fließt in den Versicherungsvertrag. Wie hoch die Monatsrente ausfällt, hängt vom gewählten Tarif ab.</p>
-        </figure>
-        <div class="allocation-info">
-          <div class="allocation-view">
-            <div class="allocation-copy copy-upfront">
-              <h3>Den Erlös auf einmal erhalten</h3>
-              <p id="copy-upfront">Der gesamte Erlös steht Ihnen als Einmalzahlung zur Verfügung, etwa als Rücklage oder für größere Ausgaben.</p>
-            </div>
-            <div class="allocation-copy copy-mixed">
-              <h3>Einmalzahlung und Rente kombinieren</h3>
-              <p id="copy-mixed">Einen Teil behalten Sie als Einmalzahlung. Mit dem anderen Teil finanzieren Sie eine lebenslange Sofortrente. Die Aufteilung wählen Sie selbst.</p>
-            </div>
-            <div class="allocation-copy copy-monthly">
-              <h3>Monat für Monat mehr Spielraum</h3>
-              <p id="copy-monthly">Sie setzen den gesamten Erlös für eine Sofortrente ein. Ein Lebensversicherer zahlt Ihnen dafür lebenslang jeden Monat eine zusätzliche Rente.</p>
-            </div>
-          </div>
+    <section class="indication" id="indikation" aria-labelledby="indication-title" tabindex="-1">
+      <div class="indication-inner">
+        <div class="indication-copy">
+          <h2 id="indication-title">Was ermöglicht Ihnen Ihre Immobilie?</h2>
+          <p>Finden Sie in wenigen Schritten heraus, welche Einmalzahlung und welche lebenslange Rente Ihre Immobilie Ihnen ermöglichen kann – ohne Ihr Zuhause verlassen zu müssen.</p>
+          <p class="indication-note">Erste unverbindliche und kostenlose Schätzung.</p>
+          <p class="indication-disclaimer">Der Rechner liefert eine erste, überschlägige Indikation. Die genauen Werte und Ergebnisse prüfen und kalkulieren wir individuell im Rahmen einer persönlichen Beratung.</p>
+        </div>
+        <div class="indication-frame">
+          <iframe title="Immobilienrechner von bleibrente" src="immobilienrechner.html?fenster=1"></iframe>
         </div>
       </div>
-
-      <nav class="payout-links" aria-label="Weiterführende Informationen zur Auszahlung">
-        <a class="text-link" href="sofortrente.html"><span class="link-label">Sofortrente einfach <span class="link-ending">erklärt<span aria-hidden="true">→</span></span></span></a>
-      </nav>
     </section>
 
-    <section class="family-sale" id="familienverkauf" aria-labelledby="family-title">
-      <div class="site-shell">
-        <div class="family-intro">
-          <h2 id="family-title">An Kinder oder Enkel verkaufen</h2>
-          <p>Wenn Ihre Kinder oder Enkel kaufen, bleibt die Immobilie in der Familie. Mit einem lebenslangen Nießbrauch, den Sie beim Verkauf im Grundbuch sichern lassen, können Sie weiterhin dort wohnen.</p>
-        </div>
-        <dl class="family-questions" id="family-questions" aria-label="Fragen zum Familienverkauf">
-          <div>
-            <dt>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m2.75 10.5 7.5-6.5 6 5.2M5 8.7V19h5.5M12 12h5l4.5 4.5-4.7 4.7-4.8-4.8z"/>
-                <circle cx="14.7" cy="14.7" r=".8" fill="currentColor" stroke="none"/>
-              </svg>
-              Was ist ein passender Kaufpreis?
-            </dt>
-            <dd>Eine Immobilienbewertung gibt Ihnen eine Grundlage für das Gespräch in der Familie. Dabei wird berücksichtigt, wie sich der vorbehaltene Nießbrauch auf den möglichen Kaufpreis auswirkt.</dd>
-          </div>
-          <div>
-            <dt>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 8V6.5l13-3V8m4 4V9a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3"/>
-                <path d="M16 12h5a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5a2 2 0 0 1 0-4z"/>
-                <circle cx="16.3" cy="14" r=".55" fill="currentColor" stroke="none"/>
-              </svg>
-              Wie lässt sich der Kauf finanzieren?
-            </dt>
-            <dd>Falls Ihre Angehörigen ein Darlehen brauchen, klären sie mit der Bank, welche Finanzierung mit dem geplanten Nießbrauch infrage kommt.</dd>
-          </div>
-          <div>
-            <dt>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5.5 3.5h8l4.5 4.5v12.5H5.5zM13.5 3.5V8H18M8.5 11.5h5m-5 4 2 2 4-4"/>
-              </svg>
-              Was gehört in den Kaufvertrag?
-            </dt>
-            <dd>Besprechen Sie frühzeitig, wer welche laufenden Kosten und Reparaturen übernimmt. Der Notar beurkundet den Verkauf. Das vereinbarte Nutzungsrecht wird im Grundbuch eingetragen.</dd>
-          </div>
-        </dl>
-        <div class="family-controls" hidden>
-          <p aria-live="polite">1 von 3</p>
-          <div>
-            <button type="button" data-family-prev aria-controls="family-questions" aria-label="Vorherige Frage" aria-disabled="true">←</button>
-            <button type="button" data-family-next aria-controls="family-questions" aria-label="Nächste Frage">→</button>
-          </div>
-        </div>
-      </div>
+    <section class="process" id="ablauf" aria-labelledby="process-title" tabindex="-1">
+      <h2 id="process-title">Der Ablauf</h2>
+      <p class="process-intro">Vom ersten Telefonat bis zum Verkaufsstart. Nach der Bewertung entscheiden Sie, ob Sie den nächsten Schritt gehen möchten.</p>
+      <ol role="list">
+        <li>
+          <svg class="process-drawing" viewBox="0 0 220 122" aria-hidden="true" focusable="false">
+            <ellipse cx="105" cy="104" rx="81" ry="11" fill="#edf3f0"/>
+            <g stroke="#195b65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="51" y="14" width="47" height="86" rx="9" fill="#dfece6"/>
+              <path d="M66 24h17m-13 65h9" fill="none"/>
+              <path d="M105 30h54a9 9 0 0 1 9 9v22a9 9 0 0 1-9 9h-21l-13 11V70h-20a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8Z" fill="#fff"/>
+              <path d="M115 47h35m-35 10h22" fill="none"/>
+            </g>
+          </svg>
+          <h3>Telefonische Erstberatung mit Ihrem lokalen bleibrente-Partner</h3>
+          <p>Sie erzählen uns von Ihrem Haus oder Ihrer Wohnung und was Ihnen beim Wohnenbleiben wichtig ist. Wir beantworten Ihre ersten Fragen zum Wohnrecht, zur möglichen Auszahlung und zum weiteren Vorgehen.</p>
+        </li>
+        <li>
+          <svg class="process-drawing" viewBox="0 0 220 122" aria-hidden="true" focusable="false">
+            <ellipse cx="105" cy="104" rx="81" ry="11" fill="#edf3f0"/>
+            <g stroke="#195b65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M38 59 91 20l53 39H38Z" fill="#dfece6"/>
+              <path d="M50 59v42h82V59" fill="#f6f9f7"/>
+              <path d="M63 69h20v17H63zM96 101V69h19v32" fill="#fff"/>
+              <path d="m143 101-9-61 24-4 9 61z" fill="#ecd6ad"/>
+              <path d="m136 51 8-1m-6 11 5-1m-4 11 8-1m-6 11 5-1" fill="none"/>
+            </g>
+          </svg>
+          <h3>Besichtigung vor Ort und genaue Kalkulation Ihrer Immobilie</h3>
+          <p>Bei einem Termin vor Ort sehen wir uns die Immobilie an und ermitteln ihren Wert. Danach besprechen wir mit Ihnen, wie das lebenslange Wohnrecht bei der Berechnung des möglichen Kaufpreises berücksichtigt wird.</p>
+        </li>
+        <li>
+          <svg class="process-drawing" viewBox="0 0 220 122" aria-hidden="true" focusable="false">
+            <ellipse cx="105" cy="104" rx="81" ry="11" fill="#edf3f0"/>
+            <g stroke="#195b65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="34" y="12" width="64" height="90" rx="4" fill="#fff"/>
+              <path d="M46 46h40M46 56h40M46 66h26" fill="none"/>
+              <path d="m71 92-5 12 7-3 4 6 3-13m6 0 3 13 4-6 7 3-5-12" fill="#ecd6ad"/>
+              <circle cx="78" cy="84" r="11" fill="#ecd6ad"/>
+              <path d="M118 46 151 24l33 22z" fill="#dfece6"/>
+              <path d="M120 50h62v7h-62zM116 94h70v8h-70z" fill="#dfece6"/>
+              <path d="M127 61v29m14-29v29m20-29v29m14-29v29" fill="none" stroke-width="5"/>
+            </g>
+            <text x="66" y="35" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#195b65">§</text>
+          </svg>
+          <h3>Veräußerung Ihrer Immobilie mit Wohnrecht und Vereinbarung Ihrer Einmalzahlung und lebenslangen Rente</h3>
+          <p>Wenn Sie sich für den Verkauf entscheiden, bieten wir die Immobilie interessierten Investoren mit dem vereinbarten Wohnrecht an. Kommt ein Verkauf zustande, begleiten wir die Vorbereitung des Notartermins. Eine Sofortrente können Sie auf Wunsch aus dem Erlös finanzieren.</p>
+        </li>
+      </ol>
     </section>
     <section class="regional" id="warum-bleibrente" aria-labelledby="regional-title" tabindex="-1">
       <div class="regional-copy">
         <div class="regional-intro">
           <h2 id="regional-title">Warum bleibrente?</h2>
-          <p>Ein Immobilienverkauf mit lebenslangem Nießbrauch wirft viele Fragen auf. Bei bleibrente haben Sie eine Anlaufstelle für die Bewertung, den Verkauf und die Frage, wie Sie den Erlös nutzen möchten.</p>
+          <p>Ein Immobilienverkauf mit lebenslangem Wohnrecht wirft viele Fragen auf. Bei bleibrente haben Sie eine Anlaufstelle für die Bewertung, den Verkauf und die Frage, wie Sie den Erlös nutzen möchten.</p>
         </div>
         <dl class="regional-points">
           <div>
-            <dt>Persönlich erreichbar und regional verbunden</dt>
-            <dd>Ihre Anfrage kommt zuerst bei bleibrente an. Unser Schwerpunkt liegt in Baden-Württemberg und Bayern. Wenn ein passender regionaler Partner verfügbar ist, stellen wir nach Rücksprache den Kontakt her.</dd>
+            <dt>Persönlich und regional verbunden</dt>
+            <dd>Wir arbeiten mit regionalen Partnern zusammen, die Ihre Sprache sprechen und persönlich für Sie da sind. Unser Schwerpunkt liegt in Baden-Württemberg und Bayern.</dd>
           </div>
           <div>
             <dt>Bewertung und Käufersuche abgestimmt</dt>
-            <dd>Die Bewertung vor Ort gibt Ihnen eine Grundlage für die Entscheidung. Wenn Sie verkaufen möchten, wird die Immobilie interessierten Investoren angeboten. Das lebenslange Nießbrauchrecht wird dabei von Anfang an berücksichtigt.</dd>
+            <dd>Die Bewertung vor Ort gibt Ihnen eine Grundlage für die Entscheidung. Wenn Sie verkaufen möchten, wird die Immobilie interessierten Investoren angeboten. Ihr lebenslanges Wohnrecht ist dabei fester Bestandteil des Angebots und wird mit dem Verkauf im Grundbuch gesichert.</dd>
           </div>
           <div>
-            <dt>Klarheit vor dem Notartermin</dt>
-            <dd>Vor dem Verkauf wird besprochen, was im Kaufvertrag und im Grundbuch geregelt werden soll. Wenn eine Sofortrente für Sie infrage kommt, unterstützt bleibrente Sie dabei, die Konditionen der Angebote zu vergleichen.</dd>
+            <dt>Einmalzahlung und Rente, klug aufgeteilt</dt>
+            <dd>Wir beraten Sie, wie Sie den Erlös aus dem Verkauf am besten auf Einmalzahlung und Sofortrente aufteilen – mit dem Ziel, dass Sie lebenslang finanziell unabhängig sind. Wir vergleichen Konditionen und Angebote und begleiten Sie durch den gesamten Prozess.</dd>
           </div>
         </dl>
       </div>
@@ -1059,64 +825,64 @@
 
     </section>
 
-    <section class="process" id="ablauf" aria-labelledby="process-title" tabindex="-1">
-      <h2 id="process-title">Der Ablauf</h2>
-      <p class="process-intro">Vom ersten Telefonat bis zum Verkaufsstart. Nach der Bewertung entscheiden Sie, ob Sie den nächsten Schritt gehen möchten.</p>
-      <ol role="list">
-        <li>
-          <svg class="process-drawing" viewBox="0 0 220 122" aria-hidden="true" focusable="false">
-            <ellipse cx="105" cy="104" rx="81" ry="11" fill="#edf3f0"/>
-            <g stroke="#195b65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="51" y="14" width="47" height="86" rx="9" fill="#dfece6"/>
-              <path d="M66 24h17m-13 65h9" fill="none"/>
-              <path d="M105 30h54a9 9 0 0 1 9 9v22a9 9 0 0 1-9 9h-21l-13 11V70h-20a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8Z" fill="#fff"/>
-              <path d="M115 47h35m-35 10h22" fill="none"/>
-            </g>
-          </svg>
-          <h3>Wir sprechen zuerst am Telefon</h3>
-          <p>Sie erzählen uns von Ihrem Haus oder Ihrer Wohnung und was Ihnen beim Wohnenbleiben wichtig ist. Wir beantworten Ihre ersten Fragen zum Nießbrauch, zur möglichen Auszahlung und zum weiteren Vorgehen.</p>
-        </li>
-        <li>
-          <svg class="process-drawing" viewBox="0 0 220 122" aria-hidden="true" focusable="false">
-            <ellipse cx="105" cy="104" rx="81" ry="11" fill="#edf3f0"/>
-            <g stroke="#195b65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M38 59 91 20l53 39H38Z" fill="#dfece6"/>
-              <path d="M50 59v42h82V59" fill="#f6f9f7"/>
-              <path d="M63 69h20v17H63zM96 101V69h19v32" fill="#fff"/>
-              <path d="m143 101-9-61 24-4 9 61z" fill="#ecd6ad"/>
-              <path d="m136 51 8-1m-6 11 5-1m-4 11 8-1m-6 11 5-1" fill="none"/>
-            </g>
-          </svg>
-          <h3>Besichtigung und Immobilienbewertung vor Ort</h3>
-          <p>Bei einem Termin vor Ort sehen wir uns die Immobilie an und ermitteln ihren Wert. Danach besprechen wir mit Ihnen, wie der lebenslange Nießbrauch bei der Berechnung des möglichen Kaufpreises berücksichtigt wird.</p>
-        </li>
-        <li>
-          <svg class="process-drawing" viewBox="0 0 220 122" aria-hidden="true" focusable="false">
-            <ellipse cx="105" cy="104" rx="81" ry="11" fill="#edf3f0"/>
-            <g stroke="#195b65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="68" y="12" width="76" height="90" rx="4" fill="#fff"/>
-              <path d="m84 48 21-15 21 15H84Zm5 0v18h32V48m-21 18V54h10v12" fill="#dfece6"/>
-              <path d="M84 79h42m-42 10h23" fill="none"/>
-              <path d="M137 61h38v28h-38z" fill="#ecd6ad"/>
-              <path d="m137 62 19 15 19-15" fill="none"/>
-            </g>
-          </svg>
-          <h3>Die Immobilie wird Investoren angeboten</h3>
-          <p>Wenn Sie sich für den Verkauf entscheiden, bieten wir die Immobilie interessierten Investoren mit dem vereinbarten Nießbrauch an. Kommt ein Verkauf zustande, begleiten wir die Vorbereitung des Notartermins. Eine Sofortrente können Sie auf Wunsch aus dem Erlös finanzieren.</p>
-        </li>
-      </ol>
-      <div class="process-proof">
-        <h3>Was wird vor der Unterschrift geregelt?</h3>
-        <p>Der Notar beurkundet den Kaufvertrag. Vorher klären Sie, für wen der Nießbrauch im Grundbuch eingetragen wird, welchen Rang er erhält und unter welchen Voraussetzungen der Kaufpreis fällig ist.</p>
+    <section class="faq" id="faq" aria-labelledby="faq-title" tabindex="-1">
+      <div class="faq-intro">
+        <h2 id="faq-title">Häufige Fragen</h2>
+        <p>Die wichtigsten Antworten rund um Verkauf, Wohnrecht und Auszahlung. Ausführliche Erklärungen finden Sie in unseren Wissensseiten.</p>
+        <nav aria-label="Wissensseiten">
+          <a class="text-link" href="niessbrauch.html">Wohnrecht erklärt</a>
+          <a class="text-link" href="sofortrente.html">Sofortrente erklärt</a>
+          <a class="text-link" href="immobilienverrentung.html">bleibrente im Vergleich</a>
+        </nav>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Wie ist mein Wohnrecht rechtlich abgesichert?</summary>
+          <p>Ihr lebenslanges Wohnrecht wird beim Notar als Nießbrauch vereinbart und im Grundbuch eingetragen. Bei einem gewöhnlichen Weiterverkauf der Immobilie bleibt es grundsätzlich bestehen. Bei einer Zwangsversteigerung kommt es auf den Rang des Rechts im Grundbuch an.</p>
+        </details>
+        <details>
+          <summary>Kann mich der Käufer aus meinem Zuhause rauswerfen?</summary>
+          <p>Ein gewöhnlicher Verkauf ändert Ihr wirksam eingetragenes Nutzungsrecht grundsätzlich nicht. Umfasst es das Wohnen, kann der Käufer Sie nicht allein deshalb zum Auszug zwingen, weil ihm das Haus jetzt gehört. Bei einer Zwangsversteigerung gelten besondere Regeln.</p>
+        </details>
+        <details>
+          <summary>Bekomme ich das Geld auf einmal oder jeden Monat?</summary>
+          <p>Der Erlös kann sofort zur Verfügung stehen, eine monatliche Sofortrente finanzieren oder beides ermöglichen. Einen Teil behalten Sie als Einmalzahlung. Mit dem anderen Teil finanzieren Sie eine lebenslange Sofortrente. Die Aufteilung wählen Sie selbst.</p>
+        </details>
+        <details>
+          <summary>Können auch meine Kinder oder Enkel das Haus kaufen?</summary>
+          <p>Ja. Wenn Ihre Kinder oder Enkel kaufen, bleibt die Immobilie in der Familie. Mit einem lebenslangen Wohnrecht, das Sie beim Verkauf im Grundbuch sichern lassen, können Sie weiterhin dort wohnen.</p>
+          <p>Lassen Sie den Preis, die Finanzierung, die Kostenverteilung und mögliche steuerliche Folgen vor der Unterschrift klären.</p>
+        </details>
+        <details>
+          <summary>Wer bezahlt eine kaputte Heizung oder ein undichtes Dach?</summary>
+          <p>Gesetzlich tragen Sie als Inhaber des Wohnrechts die gewöhnliche Unterhaltung. Ob ein konkreter Defekt darunterfällt und wer eine größere Erneuerung übernimmt, hängt auch vom Vertrag ab. Eine Zuordnung nach konkreten Beispielen hilft, späteren Streit zu vermeiden.</p>
+        </details>
+        <details>
+          <summary>Darf mein Partner bleiben, wenn ich zuerst sterbe?</summary>
+          <p>Das hängt davon ab, ob Ihr Partner oder Ihre Partnerin selbst durch die Vereinbarung und den Grundbucheintrag abgesichert ist. Ihr persönliches Wohnrecht endet mit Ihrem Tod. Lassen Sie sich vorab erklären, welches Recht für die überlebende Person fortbesteht.</p>
+        </details>
+        <details>
+          <summary>Kann ich verkaufen, obwohl noch eine Finanzierung läuft?</summary>
+          <p>Das kann möglich sein. Vor dem Verkauf müssen Restschuld, bestehende Grundschulden und die Bedingungen der Bank geklärt sein. Sie beeinflussen, wie viel Erlös am Ende verfügbar ist und welchen Rang ein neues Nutzungsrecht erhalten kann.</p>
+        </details>
+        <details>
+          <summary>Was passiert mit dem Haus und mit meinem Geld, wenn ich sterbe?</summary>
+          <p>Nach dem Verkauf gehört das Haus dem Käufer. Ihr persönliches Wohnrecht endet mit dem Tod. Was von Ihrem ausgezahlten Erlös noch zu Ihrem Vermögen gehört, kann in den Nachlass fallen. Bei einer abgeschlossenen Sofortrente richtet sich die Leistung an Hinterbliebene nach dem Versicherungsvertrag.</p>
+        </details>
+        <details>
+          <summary>Kann ich meine Entscheidung nach dem Notartermin rückgängig machen?</summary>
+          <p>Ein notariell beurkundeter Kaufvertrag ist grundsätzlich bindend. Ob ein Rücktritt möglich ist, hängt von einem gesetzlichen oder vereinbarten Rücktrittsrecht ab. Lassen Sie sich die Folgen für Kaufpreis, Eigentum und Wohnrecht deshalb vor der Unterschrift erklären.</p>
+        </details>
       </div>
     </section>
+
     <section class="contact-section" id="kontakt" aria-labelledby="contact-title">
       <div class="site-shell">
         <div>
           <h2 id="contact-title">Was ist für Sie und Ihre Immobilie möglich?</h2>
-          <p>Erhalten Sie in wenigen Schritten eine erste Einschätzung, welchen Erlös ein Verkauf mit lebenslangem Nießbrauch ermöglichen könnte.</p>
+          <p>Erhalten Sie in wenigen Schritten eine erste Einschätzung, welchen Erlös ein Verkauf mit lebenslangem Wohnrecht ermöglichen könnte.</p>
         </div>
-        <a class="calculator-cta" href="immobilienrechner.html" data-open-rechner><span class="link-label">Immobilienrechner <span class="link-ending">starten<span aria-hidden="true">→</span></span></span></a>
+        <a class="calculator-cta" href="immobilienrechner.html" data-open-rechner><span class="link-label">Immobilienrechner <span class="link-ending">starten</span></span></a>
       </div>
     </section>
   </main>
@@ -1128,20 +894,23 @@
         <p class="footer-tagline">bleibrente bringt Eigentümer und Käufer zusammen. So können Sie nach dem Verkauf in Ihrem Zuhause bleiben, gebundenes Kapital nutzen und auf Wunsch eine lebenslange Sofortrente finanzieren.</p>
       </div>
       <nav class="footer-group" aria-labelledby="footer-navigation-title">
-        <h2 id="footer-navigation-title">Navigation</h2>
-        <a href="#so-funktionierts">So funktioniert’s</a>
-        <a href="#ablauf">Der Ablauf</a>
+        <h2 id="footer-navigation-title">Übersicht</h2>
+        <a href="#so-funktionierts">Das Prinzip</a>
+        <a href="#indikation">Rechner</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#warum-bleibrente">Vorteile</a>
+        <a href="#faq">Häufige Fragen</a>
       </nav>
       <nav class="footer-group" aria-labelledby="footer-knowledge-title">
         <h2 id="footer-knowledge-title">Wissen</h2>
-        <a href="immobilienverrentung.html">Immobilienverrentung im Überblick</a>
-        <a href="niessbrauch.html">Nießbrauch erklärt</a>
-        <a href="leibrente-vergleich.html">Leibrente im Vergleich</a>
+        <a href="niessbrauch.html">Wohnrecht erklärt</a>
         <a href="sofortrente.html">Sofortrente erklärt</a>
+        <a href="immobilienverrentung.html">bleibrente im Vergleich</a>
       </nav>
       <div class="footer-group">
         <h2>Kontakt</h2>
         <address><a href="mailto:info@bleibrente.de">info@bleibrente.de</a></address>
+        <a href="impressum.html">Impressum</a>
       </div>
     </div>
   </footer>
@@ -1155,6 +924,7 @@
     <iframe title="Immobilienrechner von bleibrente" data-src="immobilienrechner.html?fenster=1"></iframe>
   </dialog>
   <script src="rechner-fenster.js" defer></script>
+  <script src="bleibrente-nav.js" defer></script>
 
   <script>
     const siteHeader = document.querySelector('.site-header');
@@ -1178,91 +948,6 @@
         window.scrollTo({ top: 0 });
       });
     }
-    function syncHeader() {
-      siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
-    }
-    mobileNav.addEventListener('click', (event) => {
-      if (event.target.closest('a[href^="#"]')) mobileNav.open = false;
-    });
-    mobileNav.addEventListener('focusout', (event) => {
-      if (event.relatedTarget && !mobileNav.contains(event.relatedTarget)) mobileNav.open = false;
-    });
-    mobileNav.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !mobileNav.open) return;
-      event.preventDefault();
-      mobileNav.open = false;
-      mobileNav.querySelector('summary').focus();
-    });
-    document.addEventListener('pointerdown', (event) => {
-      if (mobileNav.open && !mobileNav.contains(event.target)) mobileNav.open = false;
-    });
-    matchMedia('(max-width: 60rem)').addEventListener('change', () => { mobileNav.open = false; });
-    window.addEventListener('scroll', syncHeader, { passive: true });
-    syncHeader();
-
-    const familyQuestions = document.querySelector('#family-questions');
-    const familyCards = [...familyQuestions.children];
-    const familyControls = document.querySelector('.family-controls');
-    const familyCount = familyControls.querySelector('p');
-    const familyPrev = familyControls.querySelector('[data-family-prev]');
-    const familyNext = familyControls.querySelector('[data-family-next]');
-    const familyMobile = matchMedia('(max-width: 48rem)');
-
-    function familyPositions() {
-      const first = familyCards[0].getBoundingClientRect().left;
-      const limit = Math.max(0, familyQuestions.scrollWidth - familyQuestions.clientWidth);
-      return familyCards.map((card) => Math.min(card.getBoundingClientRect().left - first, limit));
-    }
-
-    function currentFamilyCard(positions) {
-      return positions.reduce((nearest, left, index) =>
-        Math.abs(left - familyQuestions.scrollLeft) < Math.abs(positions[nearest] - familyQuestions.scrollLeft) ? index : nearest, 0);
-    }
-
-    function updateFamilyControls() {
-      if (!familyMobile.matches) return;
-      const index = currentFamilyCard(familyPositions());
-      const label = (index + 1) + ' von ' + familyCards.length;
-      if (familyCount.textContent !== label) familyCount.textContent = label;
-      familyPrev.setAttribute('aria-disabled', String(index === 0));
-      familyNext.setAttribute('aria-disabled', String(index === familyCards.length - 1));
-    }
-
-    function moveFamilyCard(direction) {
-      const positions = familyPositions();
-      const target = currentFamilyCard(positions) + direction;
-      if (target < 0 || target >= positions.length) return;
-      familyQuestions.scrollTo({ left: positions[target] });
-    }
-
-    function syncFamilyLayout() {
-      familyControls.hidden = !familyMobile.matches;
-      if (familyMobile.matches) familyQuestions.setAttribute('tabindex', '0');
-      else familyQuestions.removeAttribute('tabindex');
-      updateFamilyControls();
-    }
-
-    familyPrev.addEventListener('click', () => moveFamilyCard(-1));
-    familyNext.addEventListener('click', () => moveFamilyCard(1));
-    familyQuestions.addEventListener('scroll', updateFamilyControls, { passive: true });
-    window.addEventListener('resize', syncFamilyLayout);
-    syncFamilyLayout();
-
-    const payoutAllocation = document.querySelector('.allocation');
-    const payoutSlider = document.querySelector('#payout-monthly-percent');
-    const upfrontShare = document.querySelector('#payout-upfront-share');
-    const monthlyShare = document.querySelector('#payout-monthly-share');
-    function syncPayoutExample() {
-      const monthly = payoutSlider.valueAsNumber;
-      const upfront = 100 - monthly;
-      payoutAllocation.style.setProperty('--mixed-upfront', upfront + '%');
-      upfrontShare.textContent = upfront + '\u00a0%';
-      monthlyShare.textContent = monthly + '\u00a0%';
-      payoutSlider.setAttribute('aria-valuetext', monthly + ' Prozent für die Sofortrente');
-    }
-    payoutSlider.addEventListener('input', syncPayoutExample);
-    syncPayoutExample();
-    document.querySelector('#payout-adjuster').hidden = false;
 
     const explanation = document.querySelector('.explanation');
     const sequenceStage = explanation.querySelector('.sequence-stage');
@@ -1406,6 +1091,20 @@
       const target = distance >= threshold ? start.index + start.direction : start.index;
       positionMobileSequence(stride * target, progress);
     }, { passive: true });
+
+    const indicationFrame = document.querySelector('.indication-frame iframe');
+    let indicationCompleted = false;
+    window.addEventListener('message', (event) => {
+      if (event.source !== indicationFrame.contentWindow || !event.data) return;
+      if (event.data.type === 'close-calculator' && indicationCompleted) {
+        indicationCompleted = false;
+        indicationFrame.src = indicationFrame.getAttribute('src');
+        return;
+      }
+      if (event.data.type !== 'calculator-size' || !Number.isFinite(event.data.height) || event.data.height <= 0) return;
+      indicationFrame.style.height = Math.min(10000, Math.ceil(event.data.height)) + 'px';
+      indicationCompleted = event.data.completed === true;
+    });
 
     window.addEventListener('scroll', scheduleSequence, { passive: true });
     window.addEventListener('resize', syncSequenceLayout);
